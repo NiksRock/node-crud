@@ -2,6 +2,7 @@ const express = require('express')
 require('dotenv').config()
 const app = express()
 const routes = require("./routes/index.route")
+const viewRoute=require("./routes/user.route")
 
 
 const expressLayout = require("express-ejs-layouts")
@@ -15,7 +16,7 @@ mongoose.connect(process.env.DB_URL)
     .then(() => console.log('Connected'))
     .catch(err => console.log(err));
 
-
+app.use(viewRoute)
 app.use("/"+process.env.API_VERSION,routes)
 
 
